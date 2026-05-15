@@ -1,0 +1,6 @@
+.poster_work/
+*.pyc
+__pycache__/
+.env
+example/poster.png
+example/.poster_work/

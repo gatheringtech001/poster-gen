@@ -1,0 +1,70 @@
+size: 1024x1536
+output: poster.png
+
+slots:
+  logo:
+    path: assets/logo.png
+    box: [60, 50, 240, 230]
+    mode: red_extract
+    bg: [252, 230, 200]
+  qr:
+    path: assets/qr.png
+    box: [60, 1196, 340, 1476]
+    mode: paste_square
+    bg: [255, 255, 255]
+  photos:
+    - {path: assets/p1.jpg, box: [201, 769, 503, 939], mode: fit}
+    - {path: assets/p2.jpg, box: [522, 769, 829, 939], mode: fit}
+    - {path: assets/p3.jpg, box: [201, 952, 503, 1122], mode: fit}
+    - {path: assets/p4.jpg, box: [522, 952, 829, 1122], mode: fit}
+
+prompt: |
+  A vertical 1024x1536 portrait POSTER for an elderly photography club's
+  two-day field trip to Wuxi, organized in Shanghai. Audience is photography
+  enthusiasts aged 55+.
+
+  CRITICAL LAYOUT — must include these SOLID FLAT MAGENTA (#FF00FF) PLACEHOLDER
+  RECTANGLES, NO content inside, NO text, NO gradient:
+    - 1 magenta SQUARE in the upper-left ~180x180 (logo)
+    - 4 magenta RECTANGLES in a 2x2 grid in the middle ~430x320 each (photos)
+    - 1 magenta SQUARE in the lower-left ~280x280 (QR, on white background)
+
+  DESIGN STYLE — totally up to you. Surprise me. Use any style appropriate:
+  retro travel poster, modern editorial, watercolor, flat illustration,
+  vintage postcard, scrapbook, art-deco, etc. DO NOT default to traditional
+  Chinese ink-wash or garden motifs unless your judgment says it fits.
+
+  ELDERLY-FRIENDLY HARD REQUIREMENTS:
+    - Very large bold Chinese characters
+    - High contrast text
+    - Generous line spacing
+
+  TEXT TO RENDER (verbatim):
+    Title: 手机摄影 · 江南采风 / 无锡两日一晚 / 摄影采风游
+    Price seal: 限量 ¥580 / 人
+    Tags: 5月30-31日 · 限20人 · 资深带队 · 包车出行
+    Cost: 费用包含: 1晚住宿 + 1早 + 3正餐 + 包车
+    Hosts: 祝老师 · 齐齐老师 亲自带队 / 开启摄影采风之旅 · 出发！
+    Section title: 取景抢先看
+    Day1 5月30日:
+      09:00 出发去无锡 / 11:30 吃午饭 / 13:00 惠山古镇 / 17:00 晚饭 /
+      入住无锡尚田花园酒店 (no time)
+    Day2 5月31日:
+      07:30 早饭 / 08:00 酒店园区采风 / 11:30 午饭 / 13:30 祝甸古窑 / 15:00 返沪
+    Notes 特别说明:
+      1、优先学员报名，可携带家属，不建议带小朋友
+      2、车上配有水果、点心、矿泉水等
+      3、联系方式：祝老师 13501972813   齐老师 13764363947
+    QR caption: 扫码报名
+    Bottom banner: 名额有限 · 报满即止
+
+  OUTPUT REQUIREMENTS:
+    - Exactly 1024 x 1536
+    - 6 magenta placeholders SOLID FLAT #FF00FF
+    - All text verbatim, large, bold, high-contrast
+    - Style your free choice
+
+azure:
+  endpoint: https://kevinyan-3867-resource.services.ai.azure.com/openai/deployments/gpt-image-2/images/edits?api-version=2025-04-01-preview
+  api_key_env: AZURE_FOUNDRY_KEY
+  quality: high
